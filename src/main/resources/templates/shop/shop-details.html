@@ -46,9 +46,12 @@
 
         <div class="mb-4 text-end">
             <a sec:authorize="isAuthenticated()"
-               th:if="${#authentication.principal.shopId == shop.id}" th:href="@{'/entries/new?shopId=' + ${shop.id}}" class="btn btn-success">
+               th:if="${#authentication.principal.shopId == shop.id} or ${#authorization.expression('hasRole(''ADMIN'')')}"
+               th:href="@{'/entries/new?shopId=' + ${shop.id}}"
+               class="btn btn-success">
                 + Add New Entry
             </a>
+
         </div>
 
         <!-- Entries Table -->

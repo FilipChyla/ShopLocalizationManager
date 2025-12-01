@@ -88,6 +88,8 @@ public class EntryService implements IEntryService{
         if (user == null) {
             return false;
         }
-        return user.getShopId().equals(shop.getId());
+        boolean isAdmin = user.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        return isAdmin || user.getShopId().equals(shop.getId());
     }
 }
